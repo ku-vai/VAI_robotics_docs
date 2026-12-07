@@ -5,6 +5,12 @@ title: 로봇 종료
 
 작업을 마치면 **시연 저장 → teleop 세션 종료 → 팔 전원 끄기 → Control Box 종료** 순서로 진행합니다. PC에서 세션을 닫으면 제어 연결이 해제되며, 로봇 전원은 펜던트에서 끕니다.
 
+:::warning[E-stop과 RG2 충돌 위험]
+**사람이나 장비에 즉각적인 위험이 있으면 펜던트의 빨간 Emergency Stop 버튼을 즉시 누르세요.** UR5e는 제어 감속 후 관절 구동 전원을 차단하고 기계식 브레이크로 팔을 지지합니다. 움직이던 팔에는 정지 거리가 있으므로 RG2 손가락이 작업대나 지그 가까이 있으면 완전히 멈추기 전에 부딪혀 파손될 수 있습니다. [UR의 Emergency Stop 및 브레이크 설명](https://www.universal-robots.com/articles/ur/application-installation/connecting-an-emergency-stop-device-vs-a-safeguard-protective-device/) · [UR의 정지 거리 설명](https://www.universal-robots.com/articles/ur/safety/safety-faq/)
+
+정지 후에도 팔이 처지거나 그리퍼가 작업대에 닿았다면 손으로 받치지 말고 작업 영역 밖에 머무르세요. 재가동 전에 장비 담당자가 원인과 그리퍼 손상 여부를 확인하고 현장의 재가동 절차를 따르도록 하세요.
+:::
+
 ## 1. 작업물과 PC 세션 정리
 
 1. RG2가 물체를 잡고 있다면 떨어질 수 없는 위치에 내려놓고 그리퍼를 엽니다. 기본 SpaceMouse 설정에서는 버튼 0과 1을 함께 눌렀다 풀면 그리퍼가 열리므로, 버튼을 놓기 전에 물체가 지지되는지 확인합니다.
@@ -23,7 +29,3 @@ title: 로봇 종료
 3. Control Box까지 종료하려면 화면 오른쪽 위 **☰ → Shutdown Robot**을 열고 대화상자에서 **Power Off**를 선택합니다. [Teach Pendant의 ① 물리 전원 버튼](../overview.md#teach-pendant와-polyscope)으로도 종료할 수 있습니다. [PolyScope Software Handbook 5.19, 248쪽](https://www.universal-robots.com/manuals/EN/PDF/SW5_19/Poly5_handbook_online/e-Series_Software_Handbook_en_Global.pdf#page=248)
 
    주 전원을 분리해야 한다면 정상 종료를 먼저 마칩니다. [UR5e 정상 종료 절차](https://www.universal-robots.com/manuals/EN/HTML/SW5_23/Content/prod-usr-man/complianceUR5e/H_g5_sections/mechanical_interface_g5/powerdown.htm)
-
-:::warning[작업 중 즉각적인 위험이 발생한 경우]
-사람이나 장비가 위험하면 정상 종료 순서를 진행하는 대신 펜던트의 빨간 **Emergency Stop** 버튼으로 로봇 동작을 정지합니다. 위험 원인을 제거하고 현장의 재가동 절차를 따르세요. [UR의 Emergency Stop 지침](https://www.universal-robots.com/manuals/EN/HTML/SW5_23/Content/prod-usr-man/complianceUR5e/H_g5_sections/safety_g5/emergency_stop.htm)
-:::

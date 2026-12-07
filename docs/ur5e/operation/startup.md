@@ -72,4 +72,4 @@ title: 로봇 구동
 
    <small>© Universal Robots A/S. [Universal Robots의 PolyScope 5 설정 화면](https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/doc/ur_client_library/doc/setup/robot_setup.html) · [PolyScope Software Handbook 5.19, 239쪽](https://www.universal-robots.com/manuals/EN/PDF/SW5_19/Poly5_handbook_online/e-Series_Software_Handbook_en_Global.pdf#page=239)</small>
 
-3. 작업 영역을 확인한 뒤 Clutch와 그리퍼 버튼을 놓고 조작 PC 패널에서 **REAL RUN**을 선택합니다. 준비 상태를 확인하고 Clutch를 눌러 조작합니다. 장치별 버튼과 종료 방법은 [Quest 3와 SpaceMouse 조작](../vr-teleoperation/run.md), [로봇 종료](./shutdown.md)를 참고하세요.
+3. RG2 손가락과 작업대·지그 사이에 정지할 여유 거리가 있는지 확인합니다. 이동 중에는 E-stop을 눌러도 완전히 멈추기 전까지 그리퍼가 더 움직일 수 있습니다. Clutch와 그리퍼 버튼을 놓고 조작 PC 패널에서 **REAL RUN**을 선택합니다. 준비 상태를 확인하고 Clutch를 눌러 조작합니다. 장치별 버튼과 종료 방법은 [Quest 3와 SpaceMouse 조작](../vr-teleoperation/run.md), [로봇 종료](./shutdown.md)를 참고하세요.
