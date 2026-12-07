@@ -1,0 +1,9 @@
+{
+  "label": "구동 및 종료",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Orin 접속, ROS 2 bringup, 종료와 Freedrive 절차입니다.",
+    "slug": "/ai-worker/operation"
+  }
+}

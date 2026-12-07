@@ -5,34 +5,19 @@ import styles from './styles.module.css';
 
 const FeatureList = [
   {
-    to: '/docs/ai-worker/overview',
-    title: 'AI WORKER',
-    description: 'ROBOTIS의 semi-humanoid 로봇 FFW-SG2의 하드웨어·소프트웨어 사양과 구동·종료 절차입니다.',
+    to: '/docs/category/ai-worker',
+    title: 'AI Worker',
+    description: 'FFW-SG2 구동, 양손 VR 조작과 녹화, ACT 학습 및 실기 추론',
   },
   {
-    to: '/docs/meta-quest-3/overview',
-    title: 'Meta Quest 3',
-    description: 'VR teleoperation에 사용하는 Meta Quest 3의 장비 특징과 기본 사용법입니다.',
+    to: '/docs/category/ur5e',
+    title: 'UR5e',
+    description: 'UR5e와 RG2의 MuJoCo·실기 조작, 시연 녹화, ACT 학습 및 오프라인 추론',
   },
   {
-    to: '/docs/pipeline/setup',
+    to: '/docs/pipeline/environment',
     title: 'Pipeline',
-    description: '모든 조작 방식에 공통으로 필요한 환경 구축, 로봇 구동·종료, 프리드라이브 절차입니다.',
-  },
-  {
-    to: '/docs/interactive-marker/interactive-marker',
-    title: 'Interactive Marker',
-    description: 'MuJoCo 뷰어의 마커를 끌어 FFW-SG2를 조작하는 Joint / EEF 컨트롤러 사용법입니다.',
-  },
-  {
-    to: '/docs/vr-teleoperation/overview',
-    title: 'VR Teleoperation',
-    description: '팀 파이프라인으로 FFW-SG2를 face-to-face teleoperation하고 데모를 녹화합니다.',
-  },
-  {
-    to: '/docs/policy-inference/policy-inference',
-    title: 'Policy Inference',
-    description: '녹화한 데이터로 학습한 LeRobot 정책을 FFW-SG2에서 자율 구동합니다.',
+    description: '두 로봇이 공유하는 조작 PC 환경과 Jupyter 커널 설정',
   },
 ];
 

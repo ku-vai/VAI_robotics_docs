@@ -1,0 +1,9 @@
+{
+  "label": "VR Teleoperation",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Quest 양손 입력을 보정하고 시연을 녹화합니다.",
+    "slug": "/category/vr-teleoperation"
+  }
+}

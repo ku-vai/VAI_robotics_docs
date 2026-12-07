@@ -1,0 +1,10 @@
+{
+  "label": "Policy Inference",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "녹화 프레임에서 ACT의 TCP 목표와 RG2 개도 예측을 확인합니다.",
+    "slug": "/ur5e/policy-inference"
+  },
+  "key": "ur5e-policy-inference"
+}
