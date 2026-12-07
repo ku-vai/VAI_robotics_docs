@@ -4,8 +4,6 @@ slug: /policy-training/ur5e-act
 title: UR5e 시연으로 ACT 정책 학습
 ---
 
-import Link from '@docusaurus/Link';
-
 이 예제에서는 UR5e와 RG2로 블록을 집는 시연을 사용해, 손목 카메라 영상과 관절 상태를 보고 다음 TCP 목표와 그리퍼 개도를 예측하는 ACT 정책을 학습합니다. 학습에는 로봇 연결이 필요하지 않습니다. 데이터가 없다면 먼저 [손목 카메라로 시연 녹화](../vr-teleoperation/recording.md)를 진행하세요.
 
 ## 1. 학습 환경과 첫 프레임 확인하기
@@ -18,44 +16,27 @@ python -m pip install 'lerobot[training]==0.6.1'
 python -c "import accelerate, lerobot, torch; print(lerobot.__version__, torch.cuda.is_available())"
 ```
 
-버전과 CUDA 확인 결과는 `0.6.1 True`여야 합니다. 저장 경로는 녹화기가 `RECORD_DIR` 아래에 실행 환경과 Command Mode·Control Law를 덧붙여 결정합니다. **아래 블록은 같은 터미널에서 순서대로** 실행합니다.
+버전과 CUDA 확인 결과는 `0.6.1 True`여야 합니다. 저장 경로는 녹화기가 `RECORD_DIR` 아래에 실행 환경과 Command Mode·Control Law를 덧붙여 결정합니다.
 
-아래 파일을 다운로드해 `VAI_AIWORKER` 루트에 저장한 뒤 실행하세요.
+학습 환경을 커널로 선택한 Jupyter에서 `VAI_AIWORKER` 루트를 작업 디렉터리로 열고 아래 코드를 한 셀에서 실행하세요. `dataset_root`에는 확인할 녹화 폴더를 지정합니다.
 
-<Link to="pathname:///examples/ur5e/inspect_dataset.py" download="inspect_dataset.py">inspect_dataset.py 다운로드</Link>
-
-```python title="inspect_dataset.py"
-"""Print the fields in the first frame of a UR5e wrist-camera recording."""
-
-import argparse
+```python
 from pathlib import Path
 
 from lerobot.datasets.lerobot_dataset import LeRobotDataset
 
+dataset_root = Path("datasets/ur5e/pick_wrist/real/eef-delta-position")
+if not (dataset_root / "meta/info.json").is_file():
+    raise FileNotFoundError(f"데이터셋 메타데이터를 찾을 수 없습니다: {dataset_root}")
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", type=Path, help="Dataset directory containing meta/info.json")
-    args = parser.parse_args()
-    if not (args.dataset / "meta/info.json").is_file():
-        parser.error(f"Dataset metadata missing in {args.dataset}")
-    ds = LeRobotDataset("local/ur5e", root=args.dataset, video_backend="pyav")
-    if not len(ds):
-        parser.error("Save an episode before inspecting the dataset.")
+dataset = LeRobotDataset("local/ur5e", root=dataset_root, video_backend="pyav")
+if not len(dataset):
+    raise ValueError("저장된 프레임이 없습니다.")
 
-    frame = ds[0]
-    print(f"{ds.meta.total_episodes} episodes, {len(ds)} frames, {ds.meta.fps} Hz")
-    for key in ("observation.images.wrist", "observation.state", "action"):
-        print(key, tuple(frame[key].shape), ds.meta.features[key]["names"])
-
-
-if __name__ == "__main__":
-    main()
-```
-
-```bash
-export DATA_ROOT="$PWD/datasets/ur5e/pick_wrist/real/eef-delta-position"
-python inspect_dataset.py "$DATA_ROOT"
+frame = dataset[0]
+print(f"{dataset.meta.total_episodes} episodes, {len(dataset)} frames, {dataset.meta.fps} Hz")
+for key in ("observation.images.wrist", "observation.state", "action"):
+    print(key, tuple(frame[key].shape), dataset.meta.features[key]["names"])
 ```
 
 | 첫 프레임에서 볼 값 | 이 예제의 의미 |
@@ -68,7 +49,7 @@ python inspect_dataset.py "$DATA_ROOT"
 
 ## 2. ACT 학습하기
 
-아래 값은 첫 실험을 위한 예시입니다. ACT는 50 Hz로 기록한 데이터에서 연속된 목표 50개(1초 분량)를 한 번에 예측합니다. 이 명령은 로봇 연결 없이 로컬 데이터로 학습하고 결과를 `lerobot/outputs/train/`에 저장합니다.
+학습 PC의 터미널에서 `VAI_AIWORKER` 루트로 이동하고, `DATA_ROOT`를 앞 셀에서 확인한 녹화 폴더로 설정하세요. ACT는 50 Hz로 기록한 데이터에서 연속된 목표 50개(1초 분량)를 한 번에 예측합니다. 이 명령은 로봇 연결 없이 로컬 데이터로 학습하고 결과를 `lerobot/outputs/train/`에 저장합니다.
 
 :::warning[새 실험에는 새 이름을 사용하세요]
 `RUN_DIR`이 이미 존재하면 새 학습은 중단됩니다. 처음부터 다시 학습할 때는 `RUN_NAME`을 바꾸고, 저장한 스텝에서 이어갈 때는 3절의 재개 명령을 사용하세요.
@@ -76,6 +57,7 @@ python inspect_dataset.py "$DATA_ROOT"
 
 ```bash
 set -o pipefail
+export DATA_ROOT="$PWD/datasets/ur5e/pick_wrist/real/eef-delta-position"
 RUN_NAME=act_ur5e_pick_wrist_01
 export RUN_DIR="$PWD/lerobot/outputs/train/$RUN_NAME"
 mkdir -p "$(dirname "$RUN_DIR")"

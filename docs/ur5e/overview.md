@@ -43,12 +43,12 @@ Teach Pendant는 Control Box에 케이블로 연결하는 휴대용 조작기입
 
 ![3PE Teach Pendant 외형. 앞면의 전원 버튼과 빨간 Emergency Stop, 측면 USB 포트와 뒷면의 노란 3PE 버튼에 번호가 표시되어 있다.](./images/teach-pendant-3pe.png)
 
-그림 © Universal Robots A/S. [UR5e User Manual 5.23, 인쇄면 23쪽](https://www.universal-robots.com/manuals/EN/PDF/SW5_23/user-manual-UR5e-PDF_online/710-965-00_UR5e_User_Manual_en_Global.pdf#page=20)
+<small>© Universal Robots A/S. [UR5e User Manual 5.23, 인쇄면 23쪽](https://www.universal-robots.com/manuals/EN/PDF/SW5_23/user-manual-UR5e-PDF_online/710-965-00_UR5e_User_Manual_en_Global.pdf#page=20)</small>
 
 펜던트를 켜면 터치스크린에 **PolyScope**가 열립니다. 아래 그림에서 **A**는 상단 탭과 오른쪽 끝 **☰** 메뉴, **B**는 왼쪽 끝에 **Initialize** 상태 버튼이 있는 하단 바, **C**는 선택한 탭의 작업 화면입니다.
 
 ![PolyScope 첫 화면. 상단 Header에 A, 하단 Footer에 B, 가운데 작업 화면에 C가 표시되어 있다.](./images/polyscope-layout.png)
 
-화면 © Universal Robots A/S. [PolyScope Software Handbook 5.19, 9쪽](https://www.universal-robots.com/manuals/EN/PDF/SW5_19/Poly5_handbook_online/e-Series_Software_Handbook_en_Global.pdf#page=9)
+<small>© Universal Robots A/S. [PolyScope Software Handbook 5.19, 9쪽](https://www.universal-robots.com/manuals/EN/PDF/SW5_19/Poly5_handbook_online/e-Series_Software_Handbook_en_Global.pdf#page=9)</small>
 
 구동·종료 문서의 메뉴 이름은 **PolyScope 5.23** 기준입니다. 장비의 실제 버전은 펜던트 오른쪽 위 **☰ → About → General**에서 확인하세요. [UR의 버전 확인 방법](https://www.universal-robots.com/manuals/EN/HTML/SW5_23/Content/prod-usr-man/software/PolyScope/content/hamburger_menu_g5/about_en.htm)

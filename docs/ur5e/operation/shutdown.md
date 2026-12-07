@@ -18,7 +18,7 @@ title: 로봇 종료
 
    ![정상 구동 중인 Initialize 화면. Robot Status 아래 오른쪽에 OFF 버튼이 있고, 왼쪽 아래 상태는 녹색 Normal이다.](../images/initialize-normal.png)
 
-   화면 © Universal Robots A/S. [UR5e User Manual 5.23, 인쇄면 60쪽](https://www.universal-robots.com/manuals/EN/PDF/SW5_23/user-manual-UR5e-PDF_online/710-965-00_UR5e_User_Manual_en_Global.pdf#page=57)
+   <small>© Universal Robots A/S. [UR5e User Manual 5.23, 인쇄면 60쪽](https://www.universal-robots.com/manuals/EN/PDF/SW5_23/user-manual-UR5e-PDF_online/710-965-00_UR5e_User_Manual_en_Global.pdf#page=57)</small>
 
 3. Control Box까지 종료하려면 화면 오른쪽 위 **☰ → Shutdown Robot**을 열고 대화상자에서 **Power Off**를 선택합니다. [Teach Pendant의 ① 물리 전원 버튼](../overview.md#teach-pendant와-polyscope)으로도 종료할 수 있습니다. [PolyScope Software Handbook 5.19, 248쪽](https://www.universal-robots.com/manuals/EN/PDF/SW5_19/Poly5_handbook_online/e-Series_Software_Handbook_en_Global.pdf#page=248)
 
