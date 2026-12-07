@@ -1,0 +1,9 @@
+{
+  "label": "Interactive Marker",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "MuJoCo 마커로 FFW-SG2의 관절과 EEF를 조작합니다.",
+    "slug": "/category/interactive-marker"
+  }
+}

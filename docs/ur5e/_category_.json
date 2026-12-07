@@ -1,0 +1,9 @@
+{
+  "label": "UR5e",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "UR5e 장비 개요와 구동·종료, RG2 조작과 시연 녹화, ACT 학습 및 오프라인 추론을 다룹니다.",
+    "slug": "/category/ur5e"
+  }
+}

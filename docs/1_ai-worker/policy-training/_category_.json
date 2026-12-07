@@ -1,0 +1,9 @@
+{
+  "label": "Policy Training",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "FFW-SG2의 시연 데이터로 ACT를 학습합니다.",
+    "slug": "/category/policy-training"
+  }
+}

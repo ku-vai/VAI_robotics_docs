@@ -1,0 +1,10 @@
+{
+  "label": "구동 및 종료",
+  "key": "ur5e-operation",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Teach Pendant에서 UR5e를 구동하고, 수동으로 자세를 잡거나 작업 후 전원을 종료하는 절차입니다.",
+    "slug": "/ur5e/operation"
+  }
+}

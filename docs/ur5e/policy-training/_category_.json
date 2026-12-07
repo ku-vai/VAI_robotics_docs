@@ -1,0 +1,10 @@
+{
+  "label": "Policy Training",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "손목 카메라를 포함한 UR5e 시연으로 ACT를 학습합니다.",
+    "slug": "/ur5e/policy-training"
+  },
+  "key": "ur5e-policy-training"
+}

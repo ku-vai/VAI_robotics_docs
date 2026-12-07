@@ -1,0 +1,10 @@
+{
+  "label": "VR Teleoperation",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Quest 3 또는 SpaceMouse로 UR5e를 조작하고 시연을 녹화합니다.",
+    "slug": "/ur5e/vr-teleoperation"
+  },
+  "key": "ur5e-vr-teleoperation"
+}
